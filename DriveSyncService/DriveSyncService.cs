@@ -1,4 +1,9 @@
-﻿namespace DriveSyncService
+﻿using System;
+using System.Diagnostics;
+using System.IO;
+using System.ServiceProcess;
+
+namespace DriveSyncService
 {
     public partial class DriveSyncService : ServiceBase
     {
