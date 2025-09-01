@@ -1,9 +1,4 @@
-﻿using System;
-using System.Diagnostics;
-using System.IO;
-using System.ServiceProcess;
-
-namespace DriveSyncService
+﻿namespace DriveSyncService
 {
     public partial class DriveSyncService : ServiceBase
     {
@@ -150,6 +145,30 @@ namespace DriveSyncService
             Uri baseUri = new Uri(basePath);
             Uri fullUri = new Uri(fullPath);
             return Uri.UnescapeDataString(baseUri.MakeRelativeUri(fullUri).ToString().Replace('/', Path.DirectorySeparatorChar));
+        }
+        
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                DisposeWatcher();
+            }
+            base.Dispose(disposing);
+        }
+
+        private void DisposeWatcher()
+        {
+            if (watcher == null) { return; }
+
+            watcher.EnableRaisingEvents = false;
+
+            watcher.Created -= OnChanged;
+            watcher.Changed -= OnChanged;
+            watcher.Deleted -= OnDeleted;
+            watcher.Renamed -= OnRenamed;
+
+            watcher.Dispose();
+            watcher = null;
         }
     }
 }
